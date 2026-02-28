@@ -1,0 +1,275 @@
+/* =======================
+   الخطوط الأساسية
+======================= */
+body {
+    font-family: 'Amiri', serif;
+    margin: 0;
+    padding: 0;
+    background: #f3f3f3;
+    color: #333;
+}
+
+/* =======================
+   الفيديو والخلفية
+======================= */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4); /* طبقة عتمة خفيفة */
+    z-index: -1;
+}
+
+/* =======================
+   الصندوق الرئيسي
+======================= */
+.main-box {
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* =======================
+   الشريط العلوي
+======================= */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.top-bar h2 {
+    font-size: 24px;
+    color: #fff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.top-bar h2 i {
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+}
+
+/* تأثير نبض أيقونة القلب */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); color: #fff; }
+    50% { transform: scale(1.2); color: #ffe1d6; }
+}
+
+/* =======================
+   أزرار الشريط العلوي
+======================= */
+.top-controls button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    margin-left: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+}
+
+.top-controls button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+
+.top-controls button:active {
+    transform: scale(0.95);
+}
+
+/* =======================
+   جروب الموسيقى
+======================= */
+.music-group {
+    display: none;
+    position: absolute;
+    top: 60px; /* يظهر تحت الشريط العلوي */
+    left: 20px;
+    background: rgba(255, 126, 95, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.music-group.show {
+    display: flex;
+    gap: 8px;
+}
+
+.music-group button {
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    color: #ff7e5f;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.music-group button:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
+
+/* =======================
+   صندوق السؤال
+======================= */
+.question-box {
+    margin: 20px 0;
+    padding: 15px;
+    background: #fff6f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.answers {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.answer-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ffecd1;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+}
+
+.answer-btn:hover {
+    background: #ffd8b5;
+    transform: translateX(5px);
+}
+
+/* =======================
+   زر الهدية
+======================= */
+.gift-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 20px;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.gift-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* =======================
+   صندوق إضافة / تعديل السؤال
+======================= */
+.add-question {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.add-question.show {
+    display: flex;
+}
+
+.add-question input[type="text"] {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: all 0.2s ease;
+}
+
+.add-question input[type="text"]:focus {
+    outline: none;
+    border-color: #ff7e5f;
+    box-shadow: 0 0 8px rgba(255,126,95,0.5);
+}
+
+.add-question button {
+    align-self: flex-start;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    background: #ff7e5f;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-question button:hover {
+    transform: scale(1.05);
+}
+
+/* =======================
+   صفوف الإجابات في الصندوق
+======================= */
+.ans-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =======================
+   Responsive
+======================= */
+@media screen and (max-width: 600px) {
+    .top-bar h2 {
+        font-size: 20px;
+    }
+    .top-controls button {
+        font-size: 16px;
+        padding: 6px 8px;
+    }
+    .answer-btn {
+        font-size: 16px;
+    }
+    .gift-btn {
+        font-size: 18px;
+    }
+}

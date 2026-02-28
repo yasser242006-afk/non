@@ -1,0 +1,243 @@
+<!DOCTYPE html>  
+<html lang="ar">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Love Login</title>  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">  
+<link rel="stylesheet" href="style2.css">  
+</head>  
+<body>  
+
+<div class="video-bg">  
+    <video autoplay muted loop>  
+        <source src="background1.mp4" type="video/mp4">  
+    </video>  
+    <div class="video-overlay"></div>  
+</div>  
+
+<div class="main-box">  
+
+    <!-- الشريط العلوي -->  
+    <div class="top-bar">  
+        <h2><i class="fa-solid fa-heart"></i> اسألها ليكي</h2>  
+
+        <div class="top-controls">  
+
+            <!-- زر الرجوع -->  
+            <button id="back-btn">  
+                <i class="fa-solid fa-arrow-left"></i>  
+            </button>  
+
+            <!-- زر الموسيقى -->  
+            <button id="music-toggle">  
+                <i class="fa-solid fa-music"></i>  
+            </button>  
+
+            <!-- مجموعة أزرار الموسيقى (تشغيل / إيقاف فقط) -->  
+            <div id="music-controls" class="music-group">  
+                <button id="play-btn" title="تشغيل"><i class="fa-solid fa-play"></i></button>  
+                <button id="pause-btn" title="إيقاف"><i class="fa-solid fa-pause"></i></button>  
+            </div>  
+
+            <!-- زر تعديل -->  
+            <button id="edit-questions">  
+                <i class="fa-solid fa-pen"></i>  
+            </button>  
+
+            <!-- زر الإضافة -->  
+            <button id="toggle-add">  
+                <i class="fa-solid fa-plus"></i>  
+            </button>  
+        </div>  
+    </div>  
+
+    <!-- السؤال -->  
+    <div class="question-box">  
+        <p id="question-text"></p>  
+        <div class="answers" id="answers"></div>  
+    </div>  
+
+    <!-- زر الهدية -->  
+    <button id="gift-btn" class="gift-btn">  
+        <i class="fa-solid fa-gift"></i> افتح هديتك  
+    </button>  
+
+    <!-- إضافة / تعديل سؤال -->  
+    <div class="add-question" id="add-box">  
+        <input type="text" id="new-question" placeholder="اكتب السؤال">  
+          
+        <div class="ans-row">  
+            <input type="text" id="ans1" placeholder="إجابة 1">  
+            <input type="radio" name="correct" value="0">  
+        </div>  
+
+        <div class="ans-row">  
+            <input type="text" id="ans2" placeholder="إجابة 2">  
+            <input type="radio" name="correct" value="1">  
+        </div>  
+
+        <div class="ans-row">  
+            <input type="text" id="ans3" placeholder="إجابة 3">  
+            <input type="radio" name="correct" value="2">  
+        </div>  
+
+        <button id="save-question">  
+            <i class="fa-solid fa-floppy-disk"></i> حفظ السؤال  
+        </button>  
+    </div>  
+
+</div>  
+
+<!-- عنصر الصوت -->  
+<audio id="bg-music" loop>  
+    <source src="music.mp3" type="audio/mpeg">  
+</audio>  
+
+<script>  
+// ======================  
+// موسيقى
+const music = document.getElementById("bg-music");  
+music.volume = 0.5;  
+
+document.getElementById("music-toggle").onclick = ()=>{  
+    const controls = document.getElementById("music-controls");  
+    controls.classList.toggle("show"); // يظهر الجروب عند الضغط
+};  
+
+document.getElementById("play-btn").onclick = ()=>{ music.play(); };  
+document.getElementById("pause-btn").onclick = ()=>{ music.pause(); };  
+
+// ======================  
+// زر الرجوع
+document.getElementById("back-btn").onclick = ()=>{  
+    window.location.href = "index1.html";  
+};  
+
+// ======================  
+// البيانات
+let questions = JSON.parse(localStorage.getItem("questions")) || [  
+    { question: "انت بتحب اي اكتر؟", answers: ["قطط", "كلاب", "عصافير"], correct: 1 }  
+];  
+
+let currentIndex = 0;  
+let correctCount = 0;  
+let editMode = false;  
+
+const questionText = document.getElementById("question-text");  
+const answersDiv = document.getElementById("answers");  
+const giftBtn = document.getElementById("gift-btn");  
+const addBox = document.getElementById("add-box");  
+
+function saveToStorage(){  
+    localStorage.setItem("questions", JSON.stringify(questions));  
+}  
+
+function showQuestion(){  
+    if(currentIndex >= questions.length){  
+        if(correctCount === questions.length){  
+            giftBtn.style.display = "block";  
+        } else {  
+            alert("في إجابات غلط 😅 هنعيد تاني");  
+            currentIndex = 0;  
+            correctCount = 0;  
+            showQuestion();  
+        }  
+        return;  
+    }  
+
+    const q = questions[currentIndex];  
+    questionText.textContent = q.question;  
+    answersDiv.innerHTML = "";  
+
+    q.answers.forEach((ans,i)=>{  
+        const btn = document.createElement("button");  
+        btn.className = "answer-btn";  
+        btn.innerHTML = `<i class="fa-solid fa-star"></i> ${ans}`;  
+        btn.onclick = ()=>{  
+            if(i === q.correct){  
+                correctCount++;  
+            } else {  
+                alert("غلط يحمارة 😅"); // يظهر رسالة غلط
+            }  
+            currentIndex++;  
+            showQuestion();  
+        };  
+        answersDiv.appendChild(btn);  
+    });  
+}  
+
+showQuestion();  
+
+// ======================  
+// زر الهدية
+giftBtn.onclick = ()=>{ window.location.href = "index3.html"; };  
+
+// ======================  
+// إظهار صندوق الإضافة
+document.getElementById("toggle-add").onclick = ()=>{ addBox.classList.toggle("show"); };  
+
+// ======================  
+// زر التعديل (اختيار أي سؤال موجود)
+document.getElementById("edit-questions").onclick = ()=>{  
+    if(questions.length === 0){  
+        alert("لا يوجد أسئلة للتعديل");  
+        return;  
+    }  
+
+    let qList = "اختر السؤال الذي تريد تعديله:\n";
+    questions.forEach((q, i) => { qList += `${i+1}: ${q.question}\n`; });
+
+    let choice = prompt(qList);  
+    if(choice === null) return;  
+    choice = parseInt(choice)-1;
+    if(choice < 0 || choice >= questions.length){
+        alert("اختيار غير صحيح!");
+        return;
+    }
+
+    editMode = true;
+    currentIndex = choice;  
+    const q = questions[choice];
+
+    document.getElementById("new-question").value = q.question;  
+    document.getElementById("ans1").value = q.answers[0];  
+    document.getElementById("ans2").value = q.answers[1];  
+    document.getElementById("ans3").value = q.answers[2];  
+    document.querySelectorAll("input[name='correct']")[q.correct].checked = true;  
+
+    addBox.classList.add("show");  
+};  
+
+// ======================  
+// حفظ سؤال جديد أو تعديل
+document.getElementById("save-question").onclick = ()=>{  
+    const qText = document.getElementById("new-question").value;  
+    const a1 = document.getElementById("ans1").value;  
+    const a2 = document.getElementById("ans2").value;  
+    const a3 = document.getElementById("ans3").value;  
+    const correct = document.querySelector("input[name='correct']:checked");  
+
+    if(!qText || !a1 || !a2 || !a3 || !correct){  
+        alert("املأ كل الحقول وحدد الإجابة الصحيحة");  
+        return;  
+    }  
+
+    if(editMode){  
+        questions[currentIndex] = { question: qText, answers: [a1,a2,a3], correct: parseInt(correct.value) };  
+        editMode = false;  
+    } else {  
+        questions.push({ question: qText, answers: [a1,a2,a3], correct: parseInt(correct.value) });  
+    }  
+
+    saveToStorage();  
+    alert("تم الحفظ بنجاح ✅");  
+    addBox.classList.remove("show");  
+
+    showQuestion();
+};
+</script>  
+
+</body>  
+</html>

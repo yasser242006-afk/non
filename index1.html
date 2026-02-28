@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Login</title>
+    
+    <link rel="stylesheet" href="all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body style="font-family: 'Amiri', serif;">
+
+<div class="video-bg">
+    <video autoplay muted loop id="bgVideo">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+</div>
+
+<div class="top-bar">
+    <div class="left-buttons">
+        <button class="control-btn"><i class="fa-solid fa-home"></i></button>
+        <button class="control-btn"><i class="fa-solid fa-user"></i></button>
+        <button class="control-btn"><i class="fa-solid fa-gear"></i></button>
+    </div>
+    <div class="right-music">
+        <audio id="audio2" autoplay loop>
+            <source src="music2.mp3" type="audio/mpeg">
+        </audio>
+        <i class="fa-solid fa-music music-icon"></i>
+    </div>
+</div>
+
+<section class="section memories">
+    <h2>ذكرتنا</h2>
+    <div class="memories-wrapper">
+
+        <div class="memory-card">
+            <img src="pic1.jpg" alt="pic1">
+            <div class="memory-info">
+                <p class="name" contenteditable="true">Name</p>
+                <p class="day" contenteditable="true">Today</p>
+                <p class="date" contenteditable="true">Date</p>
+                <button class="save-btn">💾 Save</button>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="pic2.jpg" alt="pic2">
+            <div class="memory-info">
+                <p class="name" contenteditable="true">Name</p>
+                <p class="day" contenteditable="true">Today</p>
+                <p class="date" contenteditable="true">Date</p>
+                <button class="save-btn">💾 Save</button>
+            </div>
+        </div>
+
+        <div class="memory-card add-new">
+            <div class="plus-icon">+</div>
+        </div> 
+
+    </div>
+</section>
+
+<input type="file" id="upload-images" multiple accept="image/*" style="display:none">
+
+<section class="section counter">
+    <h2>المدة التي قضيناها معًا</h2>
+    <div class="counter-wrapper">
+        <div class="counter-box"><p id="years">0</p><span>سنة</span></div>
+        <div class="counter-box"><p id="months">0</p><span>شهر</span></div>
+        <div class="counter-box"><p id="days">0</p><span>يوم</span></div>
+        <div class="counter-box"><p id="hours">0</p><span>ساعة</span></div>
+        <div class="counter-box"><p id="minutes">0</p><span>دقيقة</span></div>
+        <div class="counter-box"><p id="seconds">0</p><span>ثانية</span></div>
+    </div>
+   <button id="back-home" class="small-nav-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+    العودة للرئيسية
+</button>
+</section>
+
+<section class="section love-message">
+    <h2>رسالتي لكٍ</h2>
+    
+    <!-- زر إظهار الرسالة -->
+    <button id="show-message-btn" class="love-btn">
+        <i class="fa-solid fa-heart"></i> إظهار الرسالة
+    </button>
+    
+    <!-- زر للذهاب لصفحة 3 -->
+    <button id="go-page3-btn" class="love-btn">
+        <i class="fa-solid fa-arrow-right"></i> الذهاب لصفحة 3
+    </button>
+    
+    <div class="love-box">
+        <p id="love-text"></p>
+    </div>
+</section>
+<script>
+
+// =======================
+// موسيقى الخلفية
+const audio2 = document.getElementById("audio2");
+if (audio2) {
+    audio2.loop = true;
+    audio2.volume = 0.5;
+    window.addEventListener("click", () => { audio2.play().catch(() => {}); }, { once: true });
+}
+
+// =======================
+// العداد
+const startDate = new Date("2025-01-01T00:00:00");
+function updateCounter(){
+    const now = new Date(), diff = now - startDate;
+    let temp = diff;
+    let years = Math.floor(temp/(1000*60*60*24*365));
+    temp -= years*(1000*60*60*24*365);
+    let months = Math.floor(temp/(1000*60*60*24*30));
+    temp -= months*(1000*60*60*24*30);
+    let days = Math.floor(temp/(1000*60*60*24));
+    temp -= days*(1000*60*60*24);
+    let hours = Math.floor(temp/(1000*60*60));
+    temp -= hours*(1000*60*60);
+    let minutes = Math.floor(temp/(1000*60));
+    temp -= minutes*(1000*60);
+    let seconds = Math.floor(temp/1000);
+
+    document.getElementById("years").textContent = years;
+    document.getElementById("months").textContent = months;
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+// =======================
+// حفظ الصور والبيانات
+const addNewBtn = document.querySelector(".memory-card.add-new");
+const uploadInput = document.getElementById("upload-images");
+const wrapper = document.querySelector(".memories-wrapper");
+
+function saveAllMemories(){
+    const memories = [];
+    document.querySelectorAll(".memory-card:not(.add-new)").forEach(card=>{
+        memories.push({
+            src: card.querySelector("img").src,
+            name: card.querySelector(".name").textContent,
+            day: card.querySelector(".day").textContent,
+            date: card.querySelector(".date").textContent
+        });
+    });
+    localStorage.setItem("memories", JSON.stringify(memories));
+}
+
+// تفعيل تعديل الاسم واليوم والتاريخ وحفظهم
+function enableEditing(card){
+    const name = card.querySelector(".name");
+    const day = card.querySelector(".day");
+    const date = card.querySelector(".date");
+    const saveBtn = card.querySelector(".save-btn");
+
+    // الحفظ عند التعديل
+    name.addEventListener("input", saveAllMemories);
+    day.addEventListener("input", saveAllMemories);
+    date.addEventListener("input", saveAllMemories);
+
+    // زر الحفظ اليدوي
+    saveBtn.addEventListener("click", ()=>{
+        saveAllMemories();
+        alert("تم الحفظ على نفس الصورة ✅");
+    });
+
+    // التعديل على الصورة عند الضغط عليها
+    const img = card.querySelector("img");
+    img.addEventListener("click", ()=>{
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.click();
+
+        fileInput.addEventListener("change",(e)=>{
+            const file = e.target.files[0];
+            if(file){
+                const reader = new FileReader();
+                reader.onload = (event)=>{
+                    img.src = event.target.result;
+                    saveAllMemories();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+}
+
+// =======================
+// تحميل الصور والبيانات عند فتح الصفحة
+window.addEventListener("DOMContentLoaded", ()=>{
+    const stored = JSON.parse(localStorage.getItem("memories"));
+
+    if(!stored){
+        saveAllMemories();
+    } else {
+        document.querySelectorAll(".memory-card:not(.add-new)").forEach(card=>card.remove());
+        stored.forEach(memory=>{
+            const card = document.createElement("div");
+            card.className="memory-card";
+            card.innerHTML=`
+                <img src="${memory.src}">
+                <div class="memory-info">
+                    <p class="name" contenteditable="true">${memory.name}</p>
+                    <p class="day" contenteditable="true">${memory.day}</p>
+                    <p class="date" contenteditable="true">${memory.date}</p>
+                    <button class="save-btn">💾 Save</button>
+                </div>
+            `;
+            wrapper.insertBefore(card, addNewBtn);
+            enableEditing(card);
+        });
+    }
+});
+
+// =======================
+// إضافة صور جديدة
+addNewBtn.addEventListener("click",()=> uploadInput.click());
+
+uploadInput.addEventListener("change",(e)=>{
+    Array.from(e.target.files).forEach(file=>{
+        const reader = new FileReader();
+        reader.onload=(event)=>{
+            const card=document.createElement("div");
+            card.className="memory-card";
+            card.innerHTML=`
+                <img src="${event.target.result}">
+                <div class="memory-info">
+                    <p class="name" contenteditable="true">Name</p>
+                    <p class="day" contenteditable="true">Today</p>
+                    <p class="date" contenteditable="true">Date</p>
+                    <button class="save-btn">💾 Save</button>
+                </div>
+            `;
+            wrapper.insertBefore(card, addNewBtn);
+            enableEditing(card);
+            saveAllMemories();
+        };
+        reader.readAsDataURL(file);
+    });
+});
+
+// تفعيل التعديل لكل الصور الموجودة
+document.querySelectorAll(".memory-card:not(.add-new)").forEach(card=> enableEditing(card));
+
+// =======================
+// رسالة الحب تدريجي + قلوب
+const loveBtn = document.getElementById("show-message-btn");
+const loveText = document.getElementById("love-text");
+const message = "يا هبة أنا بكتبلك الرسالة دي من قلبي بجد من مكان جوايا محدش يعرفه غير ربنا يمكن أنا ما كلمتكيش ويمكن عمري ما حاولت أقرب عشان كنت دايمًا خايف أكون سبب ضغط أو حيرة ليكي أو أكون بحطك في موقف انتي مش عايزاه أنا عمري ما حبيت أكون نار في حياة حد خصوصًا انتي هبة أنا بدعيلك يمكن أكتر ما بتخيلي بدعيلك في صلاتي في سجودي في اللحظات اللي محدش شايفني فيها غير ربنا بدعيلك بالراحة بالطمأنينة بالنجاح وبقلب دايمًا قريب من ربنا يمكن انتي متعرفيش بس اسمك بييجي على لساني وأنا بطلب من ربنا يحفظك من كل حزن ومن أي حاجة ممكن تكسر قلبك أنا بحبك بطريقة هادية حب مفيهوش إزعاج ولا إلحاح ولا وعود كبيرة حب فيه دعاء وصبر وأمل حب بيقول: لو انتي مش من نصيبي في الدنيا يا رب تكوني من نصيبي في الآخرة ولو ربنا كتبك لحد غيري فأنا عمري ما هزعل من قضاء ربنا يمكن قلبي يوجعني شوية بس إيماني هيخليني راضي لأني عارف إن اختيار ربنا دايمًا أحسن من اختياري أنا ما كلمتكيش مش ضعف ولا لأني مش قد المشاعر دي لكن لأني عايز كل حاجة تيجي بالحلال وبالوقت الصح وبالطريقة اللي ترضي ربنا قبل ما ترضيني مش عايز أكون ذكرى عابرة في حياتك ولا كلمة اتقالت وخلاص أنا لو جيت هاجي بنيّة واضحة وقلب ثابت ورغبة حقيقية إني أبني مش أهدم هبة يمكن مش من حقي أقولك الكلام ده بس قلبي تعب من السكوت أنا بشوف فيكي الطيبة والهدوء والنور اللي يخلي الواحد يحب الدنيا أكتر ويمكن أكتر حاجة بتخليني متعلق بيكي هو إحساسي إنك قريبة من ربنا وده بالنسبة لي أغلى من أي حاجة أنا مش مستني منك وعد ولا رد ولا حتى تعرفي أنا بس حبيت أسيب مشاعري بيني وبين ربنا وأقوله:يا رب إن كانت هبة خير ليا في ديني ودنياي وآخرتي فقربها مني بالحلال واكتبها من نصيبي ويسّر الطريق بينا وإن لم تكن فاصرفها عني واصرف قلبي عنها وارزقني الرضا والسكينة أنا بحبك حب فيه خوف عليكي مش خوف منك حب فيه دعاء أكتر من كلام حب صابر ومستني أمر ربنا ولو الأيام عدّت وما كنتيش من نصيبي في الدنيا هفضل أدعيلك بالخير وهفضل شاكر إن قلبي عرف إحساس نضيف زي ده بس جوايا أمل كبير إن اللي بيحط حب صادق في القلب مش بيحطه عبث ربنا يكتبك ليا لو في ده الخير ويكتبلي الخير في كل الأحوال من قلب بيحبك في صمت وبيسلم أموره لربنا 🤍🥹";
+
+if(loveBtn && loveText){
+    loveBtn.addEventListener("click", ()=>{
+        loveText.innerHTML = "";
+
+        // قلوب عشوائية
+        for(let i = 0; i < 40; i++){
+            const heart = document.createElement("i");
+            heart.className = "fa-solid fa-heart";
+            heart.style.position = "fixed";
+            heart.style.color = "rgba(255,0,100,0.7)";
+            heart.style.fontSize = Math.random()*20 + 10 + "px";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.top = Math.random()*100 + "vh";
+            heart.style.pointerEvents = "none";
+            heart.style.zIndex = "9999";
+            document.body.appendChild(heart);
+            setTimeout(()=> heart.remove(),1500);
+        }
+
+        // الكتابة التدريجية
+        let index = 0;
+        function typeWriter(){
+            if(index < message.length){
+                loveText.innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        typeWriter();
+    });
+}
+
+// =======================
+// زر العودة للصفحة الرئيسية
+const backHomeBtn = document.getElementById("back-home");
+if(backHomeBtn){
+    backHomeBtn.addEventListener("click", ()=>{
+        window.location.href = "index.html"; // ضع اسم صفحتك الرئيسية هنا
+    });
+}
+const goPage3Btn = document.getElementById("go-page3-btn");
+if(goPage3Btn){
+    goPage3Btn.addEventListener("click", ()=>{
+        window.location.href = "index2.html"; // غيّر اسم الصفحة لو غيرته
+    });
+}
+
+
+</script>
+</body>
+</html>

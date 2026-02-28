@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Login </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+<!-- فيديو خلفية -->
+<div class="video-bg">
+    <video autoplay muted loop>
+        <source src="background1.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+</div>
+
+<!-- شريط علوي -->
+<div class="top-bar">
+    <div class="settings">
+        <i class="fa-solid fa-gear"></i>
+    </div>
+    <div class="top-buttons">
+        <button id="show-box-btn"><i class="fa-solid fa-image"></i></button>
+        <button id="show-message-btn"><i class="fa-solid fa-envelope"></i></button>
+        <button id="back-btn"><i class="fa-solid fa-arrow-left"></i></button>
+    </div>
+</div>
+
+<!-- صندوق المحتوى الشفاف (صورة + موسيقى + شريط التقدم) -->
+<div class="content-box" id="content-box">
+    <img src="pic2.jpg" alt="صورة" class="box-image">
+    <div class="music-controls" id="music-controls">
+        <button id="play-btn"><i class="fa-solid fa-play"></i></button>
+        <button id="pause-btn"><i class="fa-solid fa-pause"></i></button>
+        <button id="forward-btn"><i class="fa-solid fa-forward"></i></button>
+        <button id="backward-btn"><i class="fa-solid fa-backward"></i></button>
+    </div>
+    <!-- شريط تقدم الموسيقى -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <span id="current-time">0:00</span> / <span id="duration">0:00</span>
+    </div>
+</div>
+
+<!-- مربع الرسالة التدريجي (مخفي بالأساس) -->
+<div class="message-box" id="message-box" style="display:none;"></div>
+
+<!-- عنصر الصوت -->
+<audio id="bg-music">
+    <source src="music2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ======================
+// الموسيقى + شريط التقدم
+const music = document.getElementById("bg-music");
+const progressBar = document.getElementById("progress-bar");
+const currentTimeEl = document.getElementById("current-time");
+const durationEl = document.getElementById("duration");
+
+music.volume = 0.5;
+
+// أزرار التحكم
+document.getElementById("play-btn").onclick = ()=> music.play();
+document.getElementById("pause-btn").onclick = ()=> music.pause();
+document.getElementById("forward-btn").onclick = ()=> music.currentTime += 5;
+document.getElementById("backward-btn").onclick = ()=> music.currentTime -= 5;
+
+// تحديث شريط التقدم
+music.addEventListener('loadedmetadata', ()=>{
+    durationEl.textContent = formatTime(music.duration);
+});
+
+music.addEventListener('timeupdate', ()=>{
+    const progressPercent = (music.currentTime / music.duration) * 100;
+    progressBar.style.width = progressPercent + '%';
+    currentTimeEl.textContent = formatTime(music.currentTime);
+});
+
+function formatTime(seconds){
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0'+secs : secs}`;
+}
+
+// ======================
+// أزرار الشريط العلوي
+const contentBox = document.getElementById("content-box");
+const messageBox = document.getElementById("message-box");
+
+document.getElementById("show-box-btn").onclick = ()=>{
+    contentBox.classList.toggle("show");
+};
+
+document.getElementById("back-btn").onclick = ()=>{
+    window.location.href = "index2.html";
+};
+
+// ======================
+// عرض الرسالة تدريجيًا
+document.getElementById("show-message-btn").onclick = ()=>{
+    messageBox.style.display = "block"; // إظهار المربع
+    const message = "بحبك ي أجمل ما في الڪون دي هديتك ليكي";
+    messageBox.textContent = "";
+    let i = 0;
+    const interval = setInterval(()=>{
+        if(i < message.length){
+            messageBox.textContent += message[i];
+            i++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 50);
+};
+</script>
+
+</body>
+</html>

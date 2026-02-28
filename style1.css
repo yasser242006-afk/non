@@ -1,0 +1,369 @@
+/* ============================= */
+/* 1️⃣ الخط العام والخلفية */
+body {
+    margin: 0;
+    font-family: 'Amiri', serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* فيديو الخلفية */
+.video-bg {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow: hidden;
+    z-index: -2;
+}
+#bgVideo {
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    filter: blur(8px) brightness(0.6);
+}
+.video-overlay {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.3);
+    z-index:-1;
+}
+
+/* ============================= */
+/* 2️⃣ المستطيل الأعلى */
+.top-bar {
+    position: fixed;
+    top:20px;
+    left:50%;
+    transform: translateX(-50%);
+    width:90%;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:10px 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.2);
+    z-index:1000;
+}
+
+/* أزرار التحكم */
+.left-buttons .control-btn {
+    margin-right:10px;
+    padding:10px 12px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background: rgba(255,255,255,0.12);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+.left-buttons .control-btn:hover{
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.2);
+}
+
+/* زر الموسيقى */
+.right-music {
+    display:flex;
+    align-items:center;
+}
+.music-icon{
+    font-size:20px;
+    margin-left:10px;
+    cursor:pointer;
+}
+
+/* ============================= */
+/* 3️⃣ قسم ذكرتنا */
+.section {
+    padding:120px 50px 50px 50px;
+}
+.memories-wrapper{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    padding:10px 0;
+}
+.memory-card{
+    min-width:200px;
+    background: rgba(255,255,255,0.08);
+    border-radius:15px;
+    backdrop-filter: blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    padding:10px;
+    flex-shrink:0;
+}
+.memory-card img{
+    width:100%;
+    border-radius:12px;
+}
+.memory-info p{
+    margin:5px 0;
+}
+
+/* ============================= */
+/* 4️⃣ قسم العداد */
+.counter-wrapper{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:20px;
+}
+.counter-box{
+    min-width:80px;
+    padding:15px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    font-weight:bold;
+}
+.counter-box p{
+    font-size:20px;
+    margin:0;
+}
+#back-home{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    border-radius:12px;
+    background: rgba(255,75,110,0.8);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ============================= */
+/* 5️⃣ قسم رسالة الحب */
+.love-box{
+    margin-top:15px;
+    padding:15px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius:12px;
+    min-height:100px;
+    font-weight:bold;
+    font-size:16px;
+    text-align:center;
+    color:white;
+}
+#show-message-btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:12px;
+    background: rgba(255,75,110,0.8);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}/* زر + */
+.memory-card.add-new{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    color:white;
+    cursor:pointer;
+    background: rgba(255,255,255,0.08);
+    border:1px dashed rgba(255,255,255,0.3);
+}
+
+/* المعرض */
+.gallery-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+.gallery-content{
+    position:relative;
+    width:80%;
+    max-width:1000px;
+    max-height:90%;
+    overflow-y:auto;
+    padding:20px;
+    background: rgba(255,255,255,0.05);
+    border-radius:15px;
+    backdrop-filter: blur(15px);
+}
+.close-gallery{
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+.gallery-wrapper{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+.gallery-wrapper img{
+    width:200px;
+    border-radius:12px;
+}
+/* الصور داخل Memory Card */
+.memory-card img{
+    width: 100%;        /* تأخذ عرض المربع */
+    height: 200px;      /* ارتفاع ثابت للمربع */
+    object-fit: cover;  /* يملأ المربع ويقطع الزائد بدون تشويه */
+    border-radius: 12px;
+}
+/* يخلي الأزرار تحت بعض */
+#back-home,
+#go-page3 {
+    display: block;
+    margin: 10px auto;
+}
+
+/* الزر الصغير */
+.small-btn {
+    width: auto;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+/* السهم على اليمين */
+.small-btn i {
+    margin-left: 6px;
+}
+#back-home,
+#go-page3 {
+    display: block;
+    margin: 10px auto;
+    
+}/* =========================
+   زر حفظ التعديل
+========================= */
+
+.save-btn{
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+}
+
+.save-btn:hover{
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.6);
+}
+
+.save-btn:active{
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(255, 77, 109, 0.4);
+}.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 20px 0 0 auto;  /* يخليه ناحية اليمين */
+    padding: 12px 25px;
+
+    background: linear-gradient(135deg, #ff4b7d, #ff1e56);
+    color: white;
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 0, 100, 0.6);
+}
+
+.nav-btn i {
+    font-size: 14px;
+} #go-page3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 14px;   /* حجم صغير */
+    font-size: 13px;
+
+    background-color: #ff2e63;
+    color: white;
+    border: none;
+    border-radius: 20px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    margin: 15px 0 0 auto; /* يخليه ناحية اليمين */
+}
+
+#go-page3:hover {
+    background-color: #ff4b7d;
+    transform: scale(1.05);
+}
+.small-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 14px;
+    font-size: 13px;
+
+    background-color: #ff2e63;
+    color: white;
+    border: none;
+    border-radius: 20px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    margin: 10px 0 0 auto; /* يخليهم ناحية اليمين */
+}
+
+.small-nav-btn:hover {
+    background-color: #ff4b7d;
+    transform: scale(1.05);
+} 
+.counter {
+    display: flex;
+    flex-direction: column;
+} 
+.love-btn {
+    background: linear-gradient(45deg, #ff3366, #ff99cc);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 10px 5px 20px 0;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Amiri', serif;
+}
+
+.love-btn i {
+    margin-right: 8px;
+}
+
+.love-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255,51,102,0.5);}
